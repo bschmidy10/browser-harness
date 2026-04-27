@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "browser-harness"
-version = "0.1.0"
+version = "0.2.0"
 description = "The simplest, thinnest, and most powerful harness to control your real browser with your agent."
 requires-python = ">=3.11"
 dependencies = [
@@ -14,7 +14,24 @@ dependencies = [
 ]
 
 [project.scripts]
-browser-harness = "run:main"
+browser-harness = "browser_harness.run:main"
+bh = "browser_harness.run:main"
 
 [tool.setuptools]
-py-modules = ["run", "helpers", "daemon", "admin"]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["browser_harness*"]
+
+[tool.setuptools.package-data]
+browser_harness = [
+    "SKILL.md",
+    "install.md",
+    "docs/*.png",
+    "domain-skills/index.md",
+    "domain-skills/*/*.md",
+    "domain-skills/*/*/*.md",
+    "domain-skills/salesforce/.gitkeep",
+    "domain-skills/spreadshirt/.gitkeep",
+    "interaction-skills/*.md",
+]
